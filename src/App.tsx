@@ -156,6 +156,9 @@ const SIZES = [
   { value: '20 × 35', unit: 'Plot size' },
   { value: '20 × 30', unit: 'Plot size' },
   { value: '17 × 35', unit: 'Plot size' },
+  { value: '40 × 30', unit: 'Plot size' },
+  { value: '40 × 35', unit: 'Plot size' },
+  { value: '25 × 35', unit: 'Plot size' },
 ]
 
 const CONTACTS = [
