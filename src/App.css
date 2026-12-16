@@ -164,16 +164,19 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 35%;
-  transform: scale(1.04);
+  /* Bias to the architectural right half of the flyer; blur hides flyer copy. */
+  object-position: 78% 42%;
+  transform: scale(1.18);
+  filter: blur(10px) saturate(1.05) brightness(0.55);
 }
 
 .hero__veil {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(180deg, rgba(10, 10, 10, 0.55) 0%, rgba(10, 10, 10, 0.25) 38%, rgba(10, 10, 10, 0.88) 100%),
-    radial-gradient(ellipse at 20% 20%, rgba(201, 162, 39, 0.18), transparent 50%);
+    linear-gradient(180deg, rgba(10, 10, 10, 0.78) 0%, rgba(10, 10, 10, 0.55) 42%, rgba(10, 10, 10, 0.92) 100%),
+    linear-gradient(90deg, rgba(10, 10, 10, 0.72) 0%, rgba(10, 10, 10, 0.35) 55%, rgba(10, 10, 10, 0.55) 100%),
+    radial-gradient(ellipse at 18% 25%, rgba(201, 162, 39, 0.22), transparent 48%);
 }
 
 .hero__grain {
@@ -190,6 +193,16 @@
   width: min(100%, var(--max));
   margin: 0 auto;
   padding: 7.5rem var(--space) 4.5rem;
+}
+
+@media (max-width: 699px) {
+  .hero__content {
+    padding-bottom: 3.25rem;
+  }
+
+  .hero__support {
+    max-width: 22rem;
+  }
 }
 
 .hero__brand-row {
@@ -288,7 +301,7 @@
   left: 50%;
   transform: translateX(-50%);
   z-index: 1;
-  display: flex;
+  display: none;
   flex-direction: column;
   align-items: center;
   gap: 0.4rem;
@@ -296,6 +309,12 @@
   font-size: 0.65rem;
   letter-spacing: 0.22em;
   text-transform: uppercase;
+}
+
+@media (min-width: 700px) {
+  .hero__scroll {
+    display: flex;
+  }
 }
 
 .hero__scroll-line {
@@ -641,9 +660,8 @@
 .sizes__flyer img {
   width: 100%;
   height: auto;
-  object-fit: cover;
-  max-height: 420px;
-  object-position: center top;
+  object-fit: contain;
+  background: var(--ink-soft);
 }
 
 .sizes__flyer figcaption {
