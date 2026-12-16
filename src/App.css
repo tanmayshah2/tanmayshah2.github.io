@@ -759,6 +759,31 @@
   margin-top: 0.15rem;
 }
 
+.contact__social {
+  margin-top: 1.5rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.7rem 1.1rem;
+  border: 1px solid rgba(201, 162, 39, 0.35);
+  color: var(--gold-bright);
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+
+.contact__social svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.contact__social:hover {
+  border-color: var(--gold);
+  background: rgba(201, 162, 39, 0.08);
+  color: var(--cream);
+}
+
 @media (min-width: 800px) {
   .contact__list {
     grid-template-columns: repeat(3, 1fr);
@@ -789,6 +814,22 @@
   align-items: center;
   font-size: 0.8rem;
   letter-spacing: 0.06em;
+}
+
+.footer__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+}
+
+.footer__social {
+  color: var(--gold);
+  transition: color 0.2s ease;
+}
+
+.footer__social:hover {
+  color: var(--gold-bright);
 }
 
 .footer strong {

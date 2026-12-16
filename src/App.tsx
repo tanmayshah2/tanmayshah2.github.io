@@ -116,6 +116,10 @@ const CONTACTS = [
   { name: 'Tanmay Shah', phone: '7415433775', role: 'Civil Engineer · Owner' },
 ]
 
+/** Instagram post URL as provided by Simran (not a profile URL). */
+const INSTAGRAM_URL =
+  'https://www.instagram.com/p/Dgfn23XI_KP/?knvt=dmsyZWM0YTlvMjE5'
+
 const fadeUp = {
   hidden: { opacity: 0, y: 28 },
   show: { opacity: 1, y: 0 },
@@ -421,6 +425,19 @@ function App() {
                 visit and walk the plots in person.
               </span>
             </p>
+            <a
+              className="contact__social"
+              href={INSTAGRAM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+              </svg>
+              <span>Instagram</span>
+            </a>
           </div>
         </section>
       </main>
@@ -430,7 +447,17 @@ function App() {
           <span>
             <strong>Nakoda Associates</strong> · We built your dream house
           </span>
-          <span>© {new Date().getFullYear()} Tanmay Shah</span>
+          <div className="footer__meta">
+            <a
+              className="footer__social"
+              href={INSTAGRAM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Instagram
+            </a>
+            <span>© {new Date().getFullYear()} Tanmay Shah</span>
+          </div>
         </div>
       </footer>
     </>
