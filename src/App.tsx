@@ -1,0 +1,440 @@
+import { useEffect, useState } from 'react'
+import { motion, useReducedMotion } from 'framer-motion'
+import { Logo } from './components/Logo'
+import portrait from './assets/tanmay-shah-portrait.jpg'
+import flyerBooking from './assets/nakoda-flyer-plot-booking.jpg'
+import flyerSpecs from './assets/nakoda-flyer-specifications.jpg'
+import './App.css'
+
+const NAV = [
+  { href: '#about', label: 'About' },
+  { href: '#offerings', label: 'Offerings' },
+  { href: '#sizes', label: 'Sizes' },
+  { href: '#contact', label: 'Contact' },
+]
+
+const OFFERINGS = [
+  {
+    title: 'Plot & House Booking',
+    body: 'Secure your residential plot and home with guided booking from enquiry to handover.',
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+        <path d="M3 10.5 12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1v-10.5Z" />
+      </svg>
+    ),
+  },
+  {
+    title: 'Grey Box Structure',
+    body: 'Solid structural shells built for lasting strength — ready for your finishing vision.',
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+        <rect x="3" y="4" width="18" height="16" rx="1" />
+        <path d="M3 10h18M9 10v10M15 10v10" />
+      </svg>
+    ),
+  },
+  {
+    title: 'Starting 1300 Sq Ft',
+    body: 'Thoughtful residential footprints that balance light, flow, and everyday living.',
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+        <path d="M4 20V8l8-5 8 5v12" />
+        <path d="M9 20v-6h6v6" />
+      </svg>
+    ),
+  },
+  {
+    title: 'For Residential',
+    body: 'Homes designed for families — calm streets, usable spaces, premium presence.',
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+        <path d="M4 21V10l5-4 5 4v11" />
+        <path d="M14 21V8l3-2.5L20 8v13" />
+        <path d="M8 21v-5h2v5" />
+      </svg>
+    ),
+  },
+  {
+    title: 'All Facilities',
+    body: 'Practical amenities planned into the community so daily life feels complete.',
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+        <circle cx="12" cy="12" r="8" />
+        <path d="m8.5 12 2.5 2.5L15.5 10" />
+      </svg>
+    ),
+  },
+  {
+    title: 'Vastu Compliant',
+    body: 'Layouts aligned with Vastu principles for balance, light, and wellbeing.',
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+        <path d="M12 3v18M3 12h18" />
+        <circle cx="12" cy="12" r="8" />
+      </svg>
+    ),
+  },
+]
+
+const SPECS = [
+  {
+    label: 'Quality Work',
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+        <path d="M4 18h16M7 18 9 8l3 3 3-5 2 12" />
+      </svg>
+    ),
+  },
+  {
+    label: 'Vastu Compliant',
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+        <path d="M4 20 12 4l8 16H4Z" />
+        <path d="m10 14 2 2 3-4" />
+      </svg>
+    ),
+  },
+  {
+    label: 'Premium Finish',
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+        <path d="M5 19h14M8 19 14 5l2 4 3-2-3 12" />
+      </svg>
+    ),
+  },
+]
+
+const SIZES = [
+  { value: '20 × 35', unit: 'Plot size' },
+  { value: '20 × 30', unit: 'Plot size' },
+  { value: '17 × 35', unit: 'Plot size' },
+]
+
+const CONTACTS = [
+  { name: 'Gunvant Shah', phone: '9827350425', role: 'Associate' },
+  { name: 'Bharat Sharma', phone: '9074321126', role: 'Associate' },
+  { name: 'Tanmay Shah', phone: '7415433775', role: 'Civil Engineer · Owner' },
+]
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 28 },
+  show: { opacity: 1, y: 0 },
+}
+
+function App() {
+  const reduceMotion = useReducedMotion()
+  const [scrolled, setScrolled] = useState(false)
+  const [menuOpen, setMenuOpen] = useState(false)
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  useEffect(() => {
+    document.body.style.overflow = menuOpen ? 'hidden' : ''
+    return () => {
+      document.body.style.overflow = ''
+    }
+  }, [menuOpen])
+
+  const motionProps = reduceMotion
+    ? {}
+    : {
+        initial: 'hidden' as const,
+        whileInView: 'show' as const,
+        viewport: { once: true, amount: 0.25 },
+        transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] as const },
+        variants: fadeUp,
+      }
+
+  const closeMenu = () => setMenuOpen(false)
+
+  return (
+    <>
+      <header className={`nav${scrolled || menuOpen ? ' nav--scrolled' : ''}`}>
+        <a className="nav__brand" href="#top" onClick={closeMenu}>
+          <Logo className="nav__mark" />
+          <span className="nav__name">Nakoda Associates</span>
+        </a>
+        <ul className="nav__links">
+          {NAV.map((item) => (
+            <li key={item.href}>
+              <a href={item.href}>{item.label}</a>
+            </li>
+          ))}
+        </ul>
+        <a className="nav__cta" href="#contact">
+          Call us
+        </a>
+        <button
+          className="nav__menu"
+          type="button"
+          aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+          aria-expanded={menuOpen}
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          <span />
+        </button>
+      </header>
+
+      {menuOpen && (
+        <nav className="nav__drawer" aria-label="Mobile">
+          {NAV.map((item) => (
+            <a key={item.href} href={item.href} onClick={closeMenu}>
+              {item.label}
+            </a>
+          ))}
+          <a href="tel:7415433775" onClick={closeMenu}>
+            Call Tanmay
+          </a>
+        </nav>
+      )}
+
+      <main id="top">
+        <section className="hero" aria-label="Nakoda Associates">
+          <div className="hero__media" aria-hidden="true">
+            <img src={flyerBooking} alt="" />
+            <div className="hero__veil" />
+            <div className="hero__grain" />
+          </div>
+          <div className="hero__content">
+            <motion.div
+              initial={reduceMotion ? false : { opacity: 0, y: 36 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <div className="hero__brand-row">
+                <Logo className="hero__logo" />
+                <div>
+                  <h1 className="hero__brand">
+                    Nakoda
+                    <span className="hero__associates">Associates</span>
+                  </h1>
+                </div>
+              </div>
+              <p className="hero__tagline">We built your dream house</p>
+              <p className="hero__support">
+                Residential construction and plot booking led by civil engineer
+                Tanmay Shah — quality structure, Vastu-aligned homes near Nanakheda.
+              </p>
+              <div className="hero__actions">
+                <a className="btn btn--gold" href="#offerings">
+                  View offerings
+                </a>
+                <a className="btn btn--ghost" href="#contact">
+                  Get in touch
+                </a>
+              </div>
+            </motion.div>
+          </div>
+          <div className="hero__scroll" aria-hidden="true">
+            <span>Scroll</span>
+            <span className="hero__scroll-line" />
+          </div>
+        </section>
+
+        <section id="about" className="section about">
+          <div className="section__inner about__grid">
+            <motion.div className="about__portrait-wrap" {...motionProps}>
+              <div className="about__portrait-frame">
+                <img
+                  src={portrait}
+                  alt="Tanmay Shah, civil engineer and owner of Nakoda Associates"
+                />
+                <span className="about__portrait-accent" aria-hidden="true" />
+              </div>
+              <p className="about__caption">Tanmay Shah · Civil Engineer</p>
+            </motion.div>
+
+            <motion.div className="about__body" {...motionProps} transition={{ ...(motionProps.transition || {}), delay: reduceMotion ? 0 : 0.12 }}>
+              <p className="section__label">About</p>
+              <h2 className="section__title">Built with engineering clarity</h2>
+              <p>
+                Tanmay Shah is a civil engineer and the force behind Nakoda
+                Associates — a construction practice focused on residential
+                plots, grey-box structures, and thoughtfully finished homes.
+              </p>
+              <p>
+                From first site walk to final finish, the work is grounded in
+                structural care, Vastu-aware planning, and a luxury aesthetic
+                that still feels livable every day.
+              </p>
+              <div className="about__highlights">
+                <div className="about__highlight">
+                  <span className="about__dot" aria-hidden="true" />
+                  <span>Civil engineering leadership on every build</span>
+                </div>
+                <div className="about__highlight">
+                  <span className="about__dot" aria-hidden="true" />
+                  <span>Plot & house booking with clear next steps</span>
+                </div>
+                <div className="about__highlight">
+                  <span className="about__dot" aria-hidden="true" />
+                  <span>Only 5 minutes from Nanakheda, Ujjain area</span>
+                </div>
+              </div>
+            </motion.div>
+          </div>
+        </section>
+
+        <section id="offerings" className="section offerings">
+          <div className="section__inner">
+            <motion.div {...motionProps}>
+              <p className="section__label">What we offer</p>
+              <h2 className="section__title">Homes shaped for living</h2>
+              <p className="section__lead">
+                Plot booking, residential construction, and finishes drawn from
+                the Nakoda standard — solid structure, premium detail, complete
+                facilities.
+              </p>
+            </motion.div>
+            <div className="offerings__grid">
+              {OFFERINGS.map((item, index) => (
+                <motion.article
+                  className="offering"
+                  key={item.title}
+                  {...motionProps}
+                  transition={{
+                    ...(motionProps.transition || {}),
+                    delay: reduceMotion ? 0 : 0.06 * index,
+                  }}
+                >
+                  <div className="offering__icon" aria-hidden="true">
+                    {item.icon}
+                  </div>
+                  <h3>{item.title}</h3>
+                  <p>{item.body}</p>
+                </motion.article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <div className="specs" aria-label="Specifications">
+          <motion.div className="specs__panel" {...motionProps}>
+            <p className="specs__heading">Specifications</p>
+            <div className="specs__row">
+              {SPECS.map((spec) => (
+                <div className="spec-item" key={spec.label}>
+                  {spec.icon}
+                  <span>{spec.label}</span>
+                </div>
+              ))}
+            </div>
+          </motion.div>
+        </div>
+
+        <section id="sizes" className="section sizes">
+          <div className="section__inner">
+            <motion.div {...motionProps}>
+              <p className="section__label">Sizes & projects</p>
+              <h2 className="section__title">Plot sizes ready to book</h2>
+              <p className="section__lead">
+                Flexible residential footprints starting from 1300 sq ft —
+                choose the proportion that fits your family and finish.
+              </p>
+            </motion.div>
+            <div className="sizes__grid">
+              {SIZES.map((size, index) => (
+                <motion.div
+                  className="size-card"
+                  key={size.value}
+                  {...motionProps}
+                  transition={{
+                    ...(motionProps.transition || {}),
+                    delay: reduceMotion ? 0 : 0.08 * index,
+                  }}
+                >
+                  <p className="size-card__label">Size</p>
+                  <p className="size-card__value">{size.value}</p>
+                  <span className="size-card__unit">{size.unit}</span>
+                </motion.div>
+              ))}
+            </div>
+            <p className="sizes__note">
+              <span>
+                Starting with <strong>1300 sq ft</strong>
+              </span>
+              <span>
+                Location: <strong>5 minutes from Nanakheda</strong>
+              </span>
+            </p>
+            <div className="sizes__flyer">
+              <figure>
+                <img
+                  src={flyerBooking}
+                  alt="Nakoda Associates flyer — plot and house booking with available sizes"
+                />
+                <figcaption>Plot & house booking</figcaption>
+              </figure>
+              <figure>
+                <img
+                  src={flyerSpecs}
+                  alt="Nakoda Associates flyer — grey box structure, residential specs, and contacts"
+                />
+                <figcaption>Specifications overview</figcaption>
+              </figure>
+            </div>
+          </div>
+        </section>
+
+        <section id="contact" className="section contact">
+          <div className="section__inner">
+            <motion.div {...motionProps}>
+              <p className="section__label">Contact</p>
+              <h2 className="section__title">Talk to the team</h2>
+              <p className="section__lead">
+                Reach Nakoda Associates for plot booking, site visits, and
+                residential construction enquiries.
+              </p>
+            </motion.div>
+            <div className="contact__list">
+              {CONTACTS.map((person, index) => (
+                <motion.a
+                  className="contact-card"
+                  key={person.phone}
+                  href={`tel:${person.phone}`}
+                  {...motionProps}
+                  transition={{
+                    ...(motionProps.transition || {}),
+                    delay: reduceMotion ? 0 : 0.08 * index,
+                  }}
+                >
+                  <div>
+                    <p className="contact-card__name">{person.name}</p>
+                    <span className="contact-card__role">{person.role}</span>
+                  </div>
+                  <span className="contact-card__phone">{person.phone}</span>
+                </motion.a>
+              ))}
+            </div>
+            <p className="contact__location">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                <path d="M12 21s7-5.2 7-11a7 7 0 1 0-14 0c0 5.8 7 11 7 11Z" />
+                <circle cx="12" cy="10" r="2.5" />
+              </svg>
+              <span>
+                Only 5 minutes from Nanakheda — Ujjain area. Call to schedule a
+                visit and walk the plots in person.
+              </span>
+            </p>
+          </div>
+        </section>
+      </main>
+
+      <footer className="footer">
+        <div className="footer__inner">
+          <span>
+            <strong>Nakoda Associates</strong> · We built your dream house
+          </span>
+          <span>© {new Date().getFullYear()} Tanmay Shah</span>
+        </div>
+      </footer>
+    </>
+  )
+}
+
+export default App
