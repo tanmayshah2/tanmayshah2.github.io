@@ -1,14 +1,28 @@
 import { useEffect, useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { Logo } from './components/Logo'
+import { WorkGallery } from './components/WorkGallery'
 import portrait from './assets/tanmay-shah-portrait.jpg'
 import flyerBooking from './assets/nakoda-flyer-plot-booking.jpg'
 import flyerSpecs from './assets/nakoda-flyer-specifications.jpg'
 import './App.css'
 
+const elevationModules = import.meta.glob<{ default: string }>(
+  './assets/elevations/elevation-*.jpg',
+  { eager: true },
+)
+
+const ELEVATIONS = Object.keys(elevationModules)
+  .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
+  .map((path, index) => ({
+    src: elevationModules[path].default,
+    alt: `Nakoda Associates elevation render ${String(index + 1).padStart(2, '0')}`,
+  }))
+
 const NAV = [
   { href: '#about', label: 'About' },
   { href: '#offerings', label: 'Offerings' },
+  { href: '#work', label: 'Our Work' },
   { href: '#sizes', label: 'Sizes' },
   { href: '#contact', label: 'Contact' },
 ]
@@ -129,6 +143,7 @@ function App() {
   const reduceMotion = useReducedMotion()
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null)
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24)
@@ -330,6 +345,35 @@ function App() {
             </div>
           </motion.div>
         </div>
+
+        <section id="work" className="section work">
+          <div className="section__inner">
+            <motion.div {...motionProps}>
+              <p className="section__label">Our work</p>
+              <h2 className="section__title">Elevation renders</h2>
+              <p className="section__lead">
+                Residential elevations from Nakoda Associates — browse the
+                gallery, then open any image for a closer look.
+              </p>
+            </motion.div>
+            <WorkGallery
+              images={ELEVATIONS}
+              activeIndex={lightboxIndex}
+              onOpen={setLightboxIndex}
+              onClose={() => setLightboxIndex(null)}
+              onPrev={() =>
+                setLightboxIndex((i) =>
+                  i === null ? 0 : (i + ELEVATIONS.length - 1) % ELEVATIONS.length,
+                )
+              }
+              onNext={() =>
+                setLightboxIndex((i) =>
+                  i === null ? 0 : (i + 1) % ELEVATIONS.length,
+                )
+              }
+            />
+          </div>
+        </section>
 
         <section id="sizes" className="section sizes">
           <div className="section__inner">
