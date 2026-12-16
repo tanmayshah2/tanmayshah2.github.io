@@ -287,7 +287,8 @@ function App() {
               <p className="hero__tagline">We built your dream house</p>
               <p className="hero__support">
                 Residential construction and plot booking led by civil engineer
-                Tanmay Shah — quality structure, Vastu-aligned homes near Nanakheda.
+                Nakoda Associates — quality structure, Vastu-aligned homes near
+                Nanakheda.
               </p>
               <div className="hero__actions">
                 <a className="btn btn--gold" href="#offerings">
