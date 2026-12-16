@@ -286,8 +286,8 @@ function App() {
               </div>
               <p className="hero__tagline">We built your dream house</p>
               <p className="hero__support">
-                Residential construction and plot booking led by civil engineer
-                Nakoda Associates — quality structure, Vastu-aligned homes near
+                Residential construction and plot booking led by Nakoda
+                Associates — quality structure, Vastu-aligned homes near
                 Nanakheda.
               </p>
               <div className="hero__actions">
