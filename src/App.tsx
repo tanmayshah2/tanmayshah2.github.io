@@ -8,7 +8,7 @@ import {
   type GalleryImage,
 } from './components/WorkGallery'
 import portrait from './assets/tanmay-shah-portrait.jpg'
-import heroElevation from './assets/hero-elevation.jpg'
+import heroFront from './assets/hero-front-clear.jpg'
 import flyerBooking from './assets/nakoda-flyer-plot-booking.jpg'
 import flyerSpecs from './assets/nakoda-flyer-specifications.jpg'
 import './App.css'
@@ -262,12 +262,11 @@ function App() {
         <section className="hero" aria-label="Nakoda Associates">
           <div className="hero__media" aria-hidden="true">
             <img
-              src={heroElevation}
+              src={heroFront}
               alt=""
               fetchPriority="high"
             />
             <div className="hero__veil" />
-            <div className="hero__grain" />
           </div>
           <div className="hero__content">
             <motion.div
