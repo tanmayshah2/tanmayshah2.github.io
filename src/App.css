@@ -165,18 +165,18 @@
   height: 100%;
   object-fit: cover;
   /* Bias to the architectural right half of the flyer; blur hides flyer copy. */
-  object-position: 78% 42%;
-  transform: scale(1.18);
-  filter: blur(10px) saturate(1.05) brightness(0.55);
+  object-position: 82% 40%;
+  transform: scale(1.22);
+  filter: blur(8px) saturate(1.1) brightness(0.72);
 }
 
 .hero__veil {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(180deg, rgba(10, 10, 10, 0.78) 0%, rgba(10, 10, 10, 0.55) 42%, rgba(10, 10, 10, 0.92) 100%),
-    linear-gradient(90deg, rgba(10, 10, 10, 0.72) 0%, rgba(10, 10, 10, 0.35) 55%, rgba(10, 10, 10, 0.55) 100%),
-    radial-gradient(ellipse at 18% 25%, rgba(201, 162, 39, 0.22), transparent 48%);
+    linear-gradient(180deg, rgba(10, 10, 10, 0.72) 0%, rgba(10, 10, 10, 0.42) 40%, rgba(10, 10, 10, 0.9) 100%),
+    linear-gradient(90deg, rgba(10, 10, 10, 0.78) 0%, rgba(10, 10, 10, 0.45) 42%, rgba(10, 10, 10, 0.28) 100%),
+    radial-gradient(ellipse at 18% 25%, rgba(201, 162, 39, 0.2), transparent 48%);
 }
 
 .hero__grain {
