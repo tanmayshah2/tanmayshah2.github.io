@@ -82,7 +82,7 @@ const OFFERINGS = [
     ),
   },
   {
-    title: 'Starting 1300 Sq Ft',
+    title: 'Grey Box Structure Starting with 1300 sq ft',
     body: 'Thoughtful residential footprints that balance light, flow, and everyday living.',
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
@@ -441,8 +441,9 @@ function App() {
               <p className="section__label">Sizes & projects</p>
               <h2 className="section__title">Plot sizes ready to book</h2>
               <p className="section__lead">
-                Flexible residential footprints starting from 1300 sq ft —
-                choose the proportion that fits your family and finish.
+                Flexible residential footprints — Grey Box Structure Starting
+                with 1300 sq ft — choose the proportion that fits your family
+                and finish.
               </p>
             </motion.div>
             <div className="sizes__grid">
@@ -464,7 +465,7 @@ function App() {
             </div>
             <p className="sizes__note">
               <span>
-                Starting with <strong>1300 sq ft</strong>
+                <strong>Grey Box Structure Starting with 1300 sq ft</strong>
               </span>
               <span>
                 Location: <strong>5 minutes from Nanakheda</strong>
