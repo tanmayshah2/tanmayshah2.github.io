@@ -8,10 +8,12 @@ import {
   type GalleryImage,
 } from './components/WorkGallery'
 import portrait from './assets/tanmay-shah-portrait.jpg'
-import heroFront from './assets/hero-front-clear.jpg'
 import flyerBooking from './assets/nakoda-flyer-plot-booking.jpg'
 import flyerSpecs from './assets/nakoda-flyer-specifications.jpg'
 import './App.css'
+
+/** Exact brand hero — versioned public path for hard cache-bust. */
+const HERO_FRONT = `${import.meta.env.BASE_URL}hero-front-clear-v20251216.jpg`
 
 type GlobModule = { default: string }
 
@@ -262,7 +264,7 @@ function App() {
         <section className="hero" aria-label="Nakoda Associates">
           <div className="hero__media" aria-hidden="true">
             <img
-              src={heroFront}
+              src={HERO_FRONT}
               alt=""
               fetchPriority="high"
             />
