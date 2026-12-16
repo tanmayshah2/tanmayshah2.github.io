@@ -1,19 +1,33 @@
 import { useEffect, useCallback } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 
+export type GalleryCategory = 'elevations' | 'foundation' | 'concepts'
+
 export type GalleryImage = {
   src: string
   alt: string
+  category: GalleryCategory
 }
+
+export type GalleryFilter = 'all' | GalleryCategory
 
 type WorkGalleryProps = {
   images: GalleryImage[]
+  filter: GalleryFilter
+  onFilterChange: (filter: GalleryFilter) => void
   activeIndex: number | null
   onOpen: (index: number) => void
   onClose: () => void
   onPrev: () => void
   onNext: () => void
 }
+
+const FILTERS: { id: GalleryFilter; label: string }[] = [
+  { id: 'all', label: 'All' },
+  { id: 'elevations', label: 'Elevations' },
+  { id: 'foundation', label: 'Foundation' },
+  { id: 'concepts', label: 'Concepts' },
+]
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
@@ -22,6 +36,8 @@ const fadeUp = {
 
 export function WorkGallery({
   images,
+  filter,
+  onFilterChange,
   activeIndex,
   onOpen,
   onClose,
@@ -58,12 +74,27 @@ export function WorkGallery({
 
   return (
     <>
+      <div className="work__filters" role="tablist" aria-label="Gallery filters">
+        {FILTERS.map((item) => (
+          <button
+            key={item.id}
+            type="button"
+            role="tab"
+            aria-selected={filter === item.id}
+            className={`work__filter${filter === item.id ? ' work__filter--active' : ''}`}
+            onClick={() => onFilterChange(item.id)}
+          >
+            {item.label}
+          </button>
+        ))}
+      </div>
+
       <div className="work__grid">
         {images.map((image, index) => (
           <motion.button
             type="button"
             className="work__tile"
-            key={image.src}
+            key={`${image.category}-${image.src}`}
             onClick={() => onOpen(index)}
             aria-label={`View ${image.alt}`}
             initial={reduceMotion ? false : 'hidden'}
@@ -84,6 +115,10 @@ export function WorkGallery({
         ))}
       </div>
 
+      {images.length === 0 && (
+        <p className="work__empty">No images in this category yet.</p>
+      )}
+
       {open && active && (
         <div
           className="lightbox"
@@ -98,7 +133,7 @@ export function WorkGallery({
           <button
             type="button"
             className="lightbox__nav lightbox__nav--prev"
-            aria-label="Previous elevation"
+            aria-label="Previous image"
             onClick={(e) => {
               e.stopPropagation()
               onPrev()
@@ -121,7 +156,7 @@ export function WorkGallery({
           <button
             type="button"
             className="lightbox__nav lightbox__nav--next"
-            aria-label="Next elevation"
+            aria-label="Next image"
             onClick={(e) => {
               e.stopPropagation()
               onNext()

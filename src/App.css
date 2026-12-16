@@ -164,25 +164,24 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  /* Bias to the architectural right half of the flyer; blur hides flyer copy. */
-  object-position: 82% 40%;
-  transform: scale(1.22);
-  filter: blur(8px) saturate(1.1) brightness(0.72);
+  object-position: center 35%;
+  transform: scale(1.02);
+  filter: saturate(1.05) contrast(1.04);
 }
 
 .hero__veil {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(180deg, rgba(10, 10, 10, 0.72) 0%, rgba(10, 10, 10, 0.42) 40%, rgba(10, 10, 10, 0.9) 100%),
-    linear-gradient(90deg, rgba(10, 10, 10, 0.78) 0%, rgba(10, 10, 10, 0.45) 42%, rgba(10, 10, 10, 0.28) 100%),
-    radial-gradient(ellipse at 18% 25%, rgba(201, 162, 39, 0.2), transparent 48%);
+    linear-gradient(180deg, rgba(10, 10, 10, 0.45) 0%, rgba(10, 10, 10, 0.18) 38%, rgba(10, 10, 10, 0.82) 100%),
+    linear-gradient(90deg, rgba(10, 10, 10, 0.72) 0%, rgba(10, 10, 10, 0.35) 48%, rgba(10, 10, 10, 0.12) 100%),
+    radial-gradient(ellipse at 18% 25%, rgba(201, 162, 39, 0.14), transparent 48%);
 }
 
 .hero__grain {
   position: absolute;
   inset: 0;
-  opacity: 0.08;
+  opacity: 0.04;
   pointer-events: none;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
@@ -580,11 +579,46 @@
     linear-gradient(180deg, var(--cream) 0%, var(--cream-deep) 100%);
 }
 
+.work__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 1.75rem;
+}
+
+.work__filter {
+  padding: 0.55rem 0.95rem;
+  border: 1px solid rgba(10, 10, 10, 0.14);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+
+.work__filter:hover {
+  border-color: rgba(201, 162, 39, 0.55);
+  color: var(--ink);
+}
+
+.work__filter--active {
+  border-color: var(--gold);
+  background: var(--ink);
+  color: var(--gold-bright);
+}
+
+.work__empty {
+  margin-top: 1.5rem;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
 .work__grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.75rem;
-  margin-top: 2.25rem;
+  margin-top: 1.5rem;
 }
 
 .work__tile {

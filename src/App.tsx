@@ -1,23 +1,57 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { Logo } from './components/Logo'
-import { WorkGallery } from './components/WorkGallery'
+import {
+  WorkGallery,
+  type GalleryCategory,
+  type GalleryFilter,
+  type GalleryImage,
+} from './components/WorkGallery'
 import portrait from './assets/tanmay-shah-portrait.jpg'
+import heroElevation from './assets/hero-elevation.jpg'
 import flyerBooking from './assets/nakoda-flyer-plot-booking.jpg'
 import flyerSpecs from './assets/nakoda-flyer-specifications.jpg'
 import './App.css'
 
-const elevationModules = import.meta.glob<{ default: string }>(
+type GlobModule = { default: string }
+
+function collectGallery(
+  modules: Record<string, GlobModule>,
+  category: GalleryCategory,
+  label: string,
+): GalleryImage[] {
+  return Object.keys(modules)
+    .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
+    .map((path, index) => ({
+      src: modules[path].default,
+      category,
+      alt: `Nakoda Associates ${label} ${String(index + 1).padStart(2, '0')}`,
+    }))
+}
+
+const elevationModules = import.meta.glob<GlobModule>(
   './assets/elevations/elevation-*.jpg',
   { eager: true },
 )
+const batchElevationModules = import.meta.glob<GlobModule>(
+  './assets/gallery/elevations/batch2-*.jpg',
+  { eager: true },
+)
+const foundationModules = import.meta.glob<GlobModule>(
+  './assets/gallery/foundation/batch2-*.jpg',
+  { eager: true },
+)
+const conceptModules = import.meta.glob<GlobModule>(
+  './assets/gallery/concepts/batch2-*.jpg',
+  { eager: true },
+)
 
-const ELEVATIONS = Object.keys(elevationModules)
-  .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
-  .map((path, index) => ({
-    src: elevationModules[path].default,
-    alt: `Nakoda Associates elevation render ${String(index + 1).padStart(2, '0')}`,
-  }))
+const GALLERY: GalleryImage[] = [
+  ...collectGallery(elevationModules, 'elevations', 'elevation render'),
+  ...collectGallery(batchElevationModules, 'elevations', 'elevation render'),
+  ...collectGallery(foundationModules, 'foundation', 'foundation photo'),
+  ...collectGallery(conceptModules, 'concepts', 'Ivory & Sage concept'),
+]
 
 const NAV = [
   { href: '#about', label: 'About' },
@@ -125,9 +159,9 @@ const SIZES = [
 ]
 
 const CONTACTS = [
-  { name: 'Gunvant Shah', phone: '9827350425', role: 'Associate' },
-  { name: 'Bharat Sharma', phone: '9074321126', role: 'Associate' },
-  { name: 'Tanmay Shah', phone: '7415433775', role: 'Civil Engineer · Owner' },
+  { name: 'Gunwant Shah', phone: '9827350425', role: 'Founder' },
+  { name: 'Bharat Sharma', phone: '9074321126', role: 'Managing Director' },
+  { name: 'Tanmay Shah', phone: '7415433775', role: 'Managing Director' },
 ]
 
 /** Instagram post URL as provided by Simran (not a profile URL). */
@@ -144,6 +178,15 @@ function App() {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null)
+  const [galleryFilter, setGalleryFilter] = useState<GalleryFilter>('all')
+
+  const filteredGallery = useMemo(
+    () =>
+      galleryFilter === 'all'
+        ? GALLERY
+        : GALLERY.filter((image) => image.category === galleryFilter),
+    [galleryFilter],
+  )
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24)
@@ -215,7 +258,11 @@ function App() {
       <main id="top">
         <section className="hero" aria-label="Nakoda Associates">
           <div className="hero__media" aria-hidden="true">
-            <img src={flyerBooking} alt="" />
+            <img
+              src={heroElevation}
+              alt=""
+              fetchPriority="high"
+            />
             <div className="hero__veil" />
             <div className="hero__grain" />
           </div>
@@ -350,25 +397,35 @@ function App() {
           <div className="section__inner">
             <motion.div {...motionProps}>
               <p className="section__label">Our work</p>
-              <h2 className="section__title">Elevation renders</h2>
+              <h2 className="section__title">Projects & elevations</h2>
               <p className="section__lead">
-                Residential elevations from Nakoda Associates — browse the
-                gallery, then open any image for a closer look.
+                Elevation renders, foundation progress, and Ivory & Sage concept
+                sheets from Nakoda Associates — filter the gallery, then open any
+                image for a closer look.
               </p>
             </motion.div>
             <WorkGallery
-              images={ELEVATIONS}
+              images={filteredGallery}
+              filter={galleryFilter}
+              onFilterChange={(next) => {
+                setGalleryFilter(next)
+                setLightboxIndex(null)
+              }}
               activeIndex={lightboxIndex}
               onOpen={setLightboxIndex}
               onClose={() => setLightboxIndex(null)}
               onPrev={() =>
                 setLightboxIndex((i) =>
-                  i === null ? 0 : (i + ELEVATIONS.length - 1) % ELEVATIONS.length,
+                  i === null || filteredGallery.length === 0
+                    ? 0
+                    : (i + filteredGallery.length - 1) % filteredGallery.length,
                 )
               }
               onNext={() =>
                 setLightboxIndex((i) =>
-                  i === null ? 0 : (i + 1) % ELEVATIONS.length,
+                  i === null || filteredGallery.length === 0
+                    ? 0
+                    : (i + 1) % filteredGallery.length,
                 )
               }
             />
