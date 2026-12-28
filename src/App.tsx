@@ -640,6 +640,14 @@ function App() {
               Instagram
             </a>
             <span>© {new Date().getFullYear()} Copyright Simran Shah</span>
+            <a
+              className="footer__social"
+              href="https://simranshah25.github.io/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Simran Shah
+            </a>
           </div>
         </div>
       </footer>
