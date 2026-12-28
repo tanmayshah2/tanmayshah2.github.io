@@ -631,14 +631,17 @@ function App() {
             <strong>Nakoda Associates</strong> · We built your dream house
           </span>
           <div className="footer__meta">
-            <a
-              className="footer__social"
-              href="https://simranshah25.github.io/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Simran Shah
-            </a>
+            <span>
+              © Copyright by{' '}
+              <a
+                className="footer__social"
+                href="https://simranshah25.github.io/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Simran Shah
+              </a>
+            </span>
           </div>
         </div>
       </footer>
