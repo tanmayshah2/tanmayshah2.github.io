@@ -11,6 +11,7 @@ import portrait from './assets/tanmay-shah-portrait.jpg'
 import heroFront from './assets/hero-front-clear-v3.jpg'
 import flyerBooking from './assets/nakoda-flyer-plot-booking.jpg'
 import flyerSpecs from './assets/nakoda-flyer-specifications.jpg'
+import instagramQr from './assets/nakodaassociates-instagram-qr.jpg'
 import './App.css'
 
 type GlobModule = { default: string }
@@ -167,9 +168,8 @@ const CONTACTS = [
   { name: 'Tanmay Shah', phone: '7415433775', role: 'Managing Director' },
 ]
 
-/** Instagram post URL as provided by Simran (not a profile URL). */
-const INSTAGRAM_URL =
-  'https://www.instagram.com/p/Dgfn23XI_KP/?knvt=dmsyZWM0YTlvMjE5'
+/** Nakoda Associates Instagram profile. */
+const INSTAGRAM_URL = 'https://www.instagram.com/nakodaassociates/'
 
 const fadeUp = {
   hidden: { opacity: 0, y: 28 },
@@ -531,19 +531,34 @@ function App() {
                 visit and walk the plots in person.
               </span>
             </p>
-            <a
-              className="contact__social"
-              href={INSTAGRAM_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
-                <rect x="3" y="3" width="18" height="18" rx="5" />
-                <circle cx="12" cy="12" r="4" />
-                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
-              </svg>
-              <span>Instagram</span>
-            </a>
+            <div className="contact__instagram">
+              <a
+                className="contact__social"
+                href={INSTAGRAM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="5" />
+                  <circle cx="12" cy="12" r="4" />
+                  <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                </svg>
+                <span>Instagram</span>
+              </a>
+              <a
+                className="contact__qr"
+                href={INSTAGRAM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <img
+                  src={instagramQr}
+                  alt="Instagram QR code for @NAKODAASSOCIATES"
+                  width={220}
+                  height={216}
+                />
+              </a>
+            </div>
           </div>
         </section>
       </main>
