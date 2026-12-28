@@ -639,7 +639,6 @@ function App() {
             >
               Instagram
             </a>
-            <span>© {new Date().getFullYear()} Tanmay Shah</span>
             <span>© {new Date().getFullYear()} Copyright Simran Shah</span>
           </div>
         </div>
