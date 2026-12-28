@@ -633,15 +633,6 @@ function App() {
           <div className="footer__meta">
             <a
               className="footer__social"
-              href={INSTAGRAM_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Instagram
-            </a>
-            <span>© {new Date().getFullYear()} Copyright Simran Shah</span>
-            <a
-              className="footer__social"
               href="https://simranshah25.github.io/"
               target="_blank"
               rel="noopener noreferrer"
