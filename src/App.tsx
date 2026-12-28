@@ -12,7 +12,6 @@ import portrait from './assets/tanmay-shah-portrait.jpg'
 import heroFront from './assets/hero-front-clear-v3.jpg'
 import flyerBooking from './assets/nakoda-flyer-plot-booking.jpg'
 import flyerSpecs from './assets/nakoda-flyer-specifications.jpg'
-import instagramQr from './assets/nakodaassociates-instagram-qr.jpg'
 import batch3Elevation1 from './assets/gallery/elevations/batch3-01.jpg'
 import batch3Elevation2 from './assets/gallery/elevations/batch3-02.jpg'
 import batch3Elevation3 from './assets/gallery/elevations/batch3-03.jpg'
@@ -620,19 +619,6 @@ function App() {
                   <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
                 </svg>
                 <span>Instagram</span>
-              </a>
-              <a
-                className="contact__qr"
-                href={INSTAGRAM_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <img
-                  src={instagramQr}
-                  alt="Instagram QR code for @NAKODAASSOCIATES"
-                  width={220}
-                  height={216}
-                />
               </a>
             </div>
           </div>

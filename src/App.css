@@ -1086,23 +1086,6 @@
   margin-top: 0;
 }
 
-.contact__qr {
-  display: block;
-  width: min(100%, 220px);
-  border: 1px solid rgba(201, 162, 39, 0.35);
-  background: #fff;
-  transition: border-color 0.2s ease;
-}
-
-.contact__qr:hover {
-  border-color: var(--gold);
-}
-
-.contact__qr img {
-  width: 100%;
-  height: auto;
-}
-
 @media (min-width: 800px) {
   .contact__list {
     grid-template-columns: repeat(3, 1fr);
