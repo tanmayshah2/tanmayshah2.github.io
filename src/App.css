@@ -657,6 +657,20 @@
   transform: scale(1.04);
 }
 
+.work__tile--contain {
+  background: #111;
+}
+
+.work__tile--contain img {
+  object-fit: contain;
+  object-position: center;
+}
+
+.work__tile--contain:hover img,
+.work__tile--contain:focus-visible img {
+  transform: none;
+}
+
 .work__tile-label {
   position: absolute;
   left: 0.65rem;
@@ -775,7 +789,81 @@
   }
 }
 
+/* —— Site videos —— */
+.videos {
+  background:
+    radial-gradient(ellipse at 0% 0%, rgba(201, 162, 39, 0.1), transparent 42%),
+    linear-gradient(180deg, var(--cream-deep) 0%, var(--cream) 100%);
+}
+
+.videos__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.15rem;
+  margin-top: 1.75rem;
+}
+
+.video-card {
+  margin: 0;
+  border: 1px solid rgba(10, 10, 10, 0.08);
+  background: var(--ink);
+  overflow: hidden;
+}
+
+.video-card video {
+  display: block;
+  width: 100%;
+  max-height: 78svh;
+  background: #050505;
+  aspect-ratio: 9 / 16;
+  object-fit: contain;
+}
+
+.video-card--square video {
+  aspect-ratio: 1 / 1;
+}
+
+.video-card figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 0.85rem 0.95rem 1rem;
+  background: var(--cream);
+}
+
+.video-card__title {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.video-card__caption {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+@media (min-width: 700px) {
+  .videos__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+}
+
+@media (min-width: 1020px) {
+  .videos__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .video-card:last-child {
+    grid-column: span 1;
+  }
+}
+
 /* —— Sizes / Projects —— */
+
 .sizes {
   background:
     radial-gradient(ellipse at 0% 100%, rgba(201, 162, 39, 0.1), transparent 40%),

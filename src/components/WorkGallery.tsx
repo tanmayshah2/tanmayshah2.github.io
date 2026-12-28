@@ -7,6 +7,8 @@ export type GalleryImage = {
   src: string
   alt: string
   category: GalleryCategory
+  /** Use contain so edge branding stays fully visible in the tile. */
+  fit?: 'cover' | 'contain'
 }
 
 export type GalleryFilter = 'all' | GalleryCategory
@@ -93,7 +95,7 @@ export function WorkGallery({
         {images.map((image, index) => (
           <motion.button
             type="button"
-            className="work__tile"
+            className={`work__tile${image.fit === 'contain' ? ' work__tile--contain' : ''}`}
             key={`${image.category}-${image.src}`}
             onClick={() => onOpen(index)}
             aria-label={`View ${image.alt}`}

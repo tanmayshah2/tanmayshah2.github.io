@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { Logo } from './components/Logo'
+import { SiteVideos, type SiteVideo } from './components/SiteVideos'
 import {
   WorkGallery,
   type GalleryCategory,
@@ -12,6 +13,9 @@ import heroFront from './assets/hero-front-clear-v3.jpg'
 import flyerBooking from './assets/nakoda-flyer-plot-booking.jpg'
 import flyerSpecs from './assets/nakoda-flyer-specifications.jpg'
 import instagramQr from './assets/nakodaassociates-instagram-qr.jpg'
+import batch3Elevation1 from './assets/gallery/elevations/batch3-01.jpg'
+import batch3Elevation2 from './assets/gallery/elevations/batch3-02.jpg'
+import batch3Elevation3 from './assets/gallery/elevations/batch3-03.jpg'
 import './App.css'
 
 type GlobModule = { default: string }
@@ -50,14 +54,72 @@ const conceptModules = import.meta.glob<GlobModule>(
 const GALLERY: GalleryImage[] = [
   ...collectGallery(elevationModules, 'elevations', 'elevation render'),
   ...collectGallery(batchElevationModules, 'elevations', 'elevation render'),
+  {
+    src: batch3Elevation1,
+    category: 'elevations',
+    alt: 'Elevation / concept render — classical multi-storey front',
+    fit: 'contain',
+  },
+  {
+    src: batch3Elevation2,
+    category: 'elevations',
+    alt: 'Elevation / concept render — arched classical front',
+  },
+  {
+    src: batch3Elevation3,
+    category: 'elevations',
+    alt: 'Elevation / concept render — modern two-storey front',
+  },
   ...collectGallery(foundationModules, 'foundation', 'foundation photo'),
   ...collectGallery(conceptModules, 'concepts', 'Ivory & Sage concept'),
+]
+
+const asset = (path: string) => `${import.meta.env.BASE_URL}${path}`
+
+const VIDEOS: SiteVideo[] = [
+  {
+    src: asset('videos/site-slab-rebar.mp4'),
+    poster: asset('videos/site-slab-rebar.jpg'),
+    title: 'Slab formwork',
+    caption:
+      'Site video of an upper slab with plywood formwork, a rebar grid, and white electrical conduits.',
+  },
+  {
+    src: asset('videos/site-footings.mp4'),
+    poster: asset('videos/site-footings.jpg'),
+    title: 'Footings',
+    caption:
+      'Site video of concrete footings and column rebar cages in excavated foundation pits.',
+  },
+  {
+    src: asset('videos/site-foundation-pits.mp4'),
+    poster: asset('videos/site-foundation-pits.jpg'),
+    title: 'Foundation pits',
+    caption:
+      'Site video of foundation pits with concrete footings, column cages, and formwork.',
+  },
+  {
+    src: asset('videos/site-concrete-vibrate.mp4'),
+    poster: asset('videos/site-concrete-vibrate.jpg'),
+    title: 'Concrete footing',
+    caption:
+      'Site video of a worker levelling and vibrating wet concrete in a footing.',
+  },
+  {
+    src: asset('videos/rebar-diagram.mp4'),
+    poster: asset('videos/rebar-diagram.jpg'),
+    title: 'Rebar layouts',
+    caption:
+      'Concept video of animated rebar layouts for a T-beam, column, and beam.',
+    square: true,
+  },
 ]
 
 const NAV = [
   { href: '#about', label: 'About' },
   { href: '#offerings', label: 'Offerings' },
   { href: '#work', label: 'Our Work' },
+  { href: '#videos', label: 'Videos' },
   { href: '#sizes', label: 'Sizes' },
   { href: '#contact', label: 'Contact' },
 ]
@@ -433,6 +495,20 @@ function App() {
                 )
               }
             />
+          </div>
+        </section>
+
+        <section id="videos" className="section videos">
+          <div className="section__inner">
+            <motion.div {...motionProps}>
+              <p className="section__label">Site videos</p>
+              <h2 className="section__title">Work in progress</h2>
+              <p className="section__lead">
+                Foundation and slab footage, plus a concept animation of rebar
+                layouts. Press play on any clip.
+              </p>
+            </motion.div>
+            <SiteVideos videos={VIDEOS} />
           </div>
         </section>
 
